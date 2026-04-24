@@ -1,0 +1,86 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f4f3ef;
+  --surface: #ffffff;
+  --surface2: #f0efe9;
+  --border: rgba(0,0,0,0.1);
+  --border-strong: rgba(0,0,0,0.18);
+  --text: #1a1a18;
+  --text2: #6b6b67;
+  --text3: #9a9a94;
+  --blue: #3266ad;
+  --blue-light: #ddeaf8;
+  --green: #1D9E75;
+  --green-light: #d5f5e3;
+  --amber: #BA7517;
+  --amber-light: #faeeda;
+  --red: #D85A30;
+  --red-light: #faece7;
+  --navy: #1A2E44;
+  --radius: 8px;
+  --radius-lg: 12px;
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #18181a;
+    --surface: #242426;
+    --surface2: #2e2e30;
+    --border: rgba(255,255,255,0.09);
+    --border-strong: rgba(255,255,255,0.16);
+    --text: #f0efe8;
+    --text2: #9a9a94;
+    --text3: #6b6b67;
+    --blue-light: #1a2e44;
+    --green-light: #0a2e20;
+    --amber-light: #2e1e06;
+    --red-light: #2e1206;
+  }
+}
+
+body { background: var(--bg); }
+
+button {
+  font-family: inherit; font-size: 13px; cursor: pointer;
+  border: 0.5px solid var(--border-strong); border-radius: var(--radius);
+  background: transparent; color: var(--text); padding: 6px 14px;
+  transition: background 0.12s;
+}
+button:hover { background: var(--surface2); }
+button.primary {
+  background: var(--navy); color: #fff; border-color: var(--navy);
+}
+button.primary:hover { background: #243e5a; }
+button.danger { color: var(--red); border-color: var(--red); }
+button.danger:hover { background: var(--red-light); }
+
+input[type=text], input[type=number], select {
+  font-family: inherit; font-size: 14px;
+  background: var(--surface); color: var(--text);
+  border: 0.5px solid var(--border-strong); border-radius: var(--radius);
+  padding: 6px 10px; outline: none;
+}
+input[type=text]:focus, input[type=number]:focus, select:focus {
+  border-color: var(--blue);
+}
+input[type=range] { accent-color: var(--blue); }
+
+.card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+}
+
+.tag {
+  display: inline-block; font-size: 11px; font-weight: 500;
+  padding: 2px 8px; border-radius: 100px;
+}
+.tag.green { background: var(--green-light); color: var(--green); }
+.tag.red   { background: var(--red-light);   color: var(--red); }
+.tag.amber { background: var(--amber-light);  color: var(--amber); }
+.tag.blue  { background: var(--blue-light);   color: var(--blue); }
